@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: 'pypy2.7'
       - run: python -m pip install requests
-      - run: python -m unittest discover -s tests -t . -v
+      - run: python -m unittest discover -s tests -v
 
   # The last CPython 2.7 release. The image is no longer updated and is only used for this test.
   cpython:
@@ -26,4 +26,4 @@ jobs:
           docker run --rm -v "$PWD:/sdk" -w /sdk python:2.7.18 sh -c '
             python --version &&
             pip install -q requests &&
-            python -m unittest discover -s tests -t . -v'
+            python -m unittest discover -s tests -v'
