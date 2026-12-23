@@ -58,6 +58,13 @@ status = task.extend_status()
 metadata = client.get_metadata(VIDEO_URL)
 ````
 
+**Certificates**
+
+The client checks the server's HTTPS certificate and host name against the CA certificates of your system. This needs Python 2.7.9 or later.
+
+If a proxy signs your HTTPS traffic with its own certificate, set the `SSL_CERT_FILE` environment variable to a PEM file with its CA certificate. The DRM key helpers and tus uploads use the `requests` library, which reads `REQUESTS_CA_BUNDLE` instead. These files replace the default list, so include the public CA certificates too if some requests do not go through that proxy.
+
+
 **DRM** <sub><sup>*[details](https://docs.qencode.com/api-reference/transcoding/#start_encode2___query__attributes--format__attributes--fps_drm__attributes)*</sup></sub>
 
 ````
