@@ -27,3 +27,9 @@ jobs:
             python --version &&
             pip install -q requests &&
             python -m unittest discover -s tests -v'
+      - name: Install the built package and create a BuyDRM request
+        run: |
+          docker run --rm -v "$PWD:/sdk:ro" python:2.7.18 sh -c '
+            cp -r /sdk /tmp/src && cd /tmp/src && python setup.py -q bdist_wheel &&
+            pip install -q "$(ls dist/*.whl)[buydrm]" &&
+            cd / && python /sdk/tests/check_buydrm_package.py'

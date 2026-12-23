@@ -19,16 +19,18 @@ setup(
     # url=here,
     author='Qencode Developer',
     author_email='team@qencode.com',
-    license='proprietary',
+    license='MIT',
     classifiers=[
         'Development Status :: 5 - Production/Stable',
         'Intended Audience :: Developers',
         'Topic :: Software Development :: Build Tools',
-        'License :: Other/Proprietary License',
+        'License :: OSI Approved :: MIT License',
         'Programming Language :: Python :: 2.7',
     ],
     keywords='qencode, qencode.com, cloud.qencode.com',
     packages=['qencode', 'qencode.drm'],
-    package_data={'qencode.drm': ['keys/buydrm_qencode_public_cert.pem']},
-    include_package_data=True,
+    package_data={'qencode.drm': ['keys/*.pem']},
+    install_requires=['requests', 'tuspy<1'],
+    # Needed only for BuyDRM: pip install qencode[buydrm]
+    extras_require={'buydrm': ['lxml', 'signxml<3']},
 )

@@ -16,6 +16,8 @@ python setup.py install
 sudo pip install qencode
 ````
 
+To work with BuyDRM, install the extra libraries too: `pip install "qencode[buydrm]"`
+
 **Usage**
 
 ````
