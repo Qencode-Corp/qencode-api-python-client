@@ -9,7 +9,7 @@ import tempfile
 import threading
 import unittest
 
-import qencode
+from qencode.client import QencodeApiClient
 
 OPENSSL_CONFIG = """
 [req]
@@ -83,7 +83,7 @@ class TestCertificates(unittest.TestCase):
         self.addCleanup(os.environ.pop, 'SSL_CERT_FILE', None)
 
     def client(self, server, scheme='https', host='localhost'):
-        return qencode.client('fake-key-for-tests', api_url='%s://%s:%s/' % (scheme, host, server.server_port))
+        return QencodeApiClient('fake-key-for-tests', api_url='%s://%s:%s/' % (scheme, host, server.server_port))
 
     def assertRefused(self, client, message):
         self.assertTrue(client.error)
