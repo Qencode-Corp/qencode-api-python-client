@@ -17,7 +17,7 @@ class Http(object):
             return json.dumps(response)
         data = urllib.urlencode(post_data)
         request = urllib2.Request(url, data)
-        context = ssl._create_unverified_context()
+        context = ssl.create_default_context()
         try:
             res = urllib2.urlopen(request, context=context)
         except urllib2.HTTPError as e:
@@ -29,6 +29,10 @@ class Http(object):
             response = json.dumps(response)
         except urllib2.URLError as e:
             response = dict(error=True, message='URLError: {0}'.format(e.reason))
+            response = json.dumps(response)
+        except ssl.CertificateError as e:
+            # Wrong host name in the certificate; urllib2 does not turn it into a URLError
+            response = dict(error=True, message='CertificateError: {0}'.format(e))
             response = json.dumps(response)
         else:
             response = res.read()
