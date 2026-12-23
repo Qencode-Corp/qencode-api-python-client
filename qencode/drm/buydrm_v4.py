@@ -16,7 +16,7 @@ def create_cpix_user_request(
   public_cert = open(public_cert_path, 'r').read()
   if delivery_public_cert_path is None:
     delivery_public_cert_path = (os.path.dirname(__file__) + '/keys/qencode-public_cert.pem')
-    delivery_public_cert = open(delivery_public_cert_path, 'rb').read()
+  delivery_public_cert = open(delivery_public_cert_path, 'rb').read()
 
   root = etree.Element('{%s}CPIX' % nsmap['cpix'],
     name=media_id, contentId=content_id, nsmap=nsmap)

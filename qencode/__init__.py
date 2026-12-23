@@ -44,6 +44,6 @@ from exeptions import QencodeClientException, QencodeTaskException
 
 from tools import generate_aws_signed_url, fps_drm, cenc_drm
 
-__version__ = "1.0.4"
+__version__ = "1.0.5"
 __status__ = "Production/Stable"
 __author__ = "Qencode"

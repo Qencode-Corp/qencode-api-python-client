@@ -20,6 +20,10 @@ try:
     request = create_cpix_user_request([{'kid': kid, 'track_type': 'HD'}], 'media', 'content', 'cenc',
                                        key, cert, use_playready=True, use_widevine=True)
     assert kid in request and 'SignatureValue' in request
+    # With your own certificate file instead of the default one
+    own = create_cpix_user_request([{'kid': kid, 'track_type': 'HD'}], 'media', 'content', 'cenc',
+                                   key, cert, delivery_public_cert_path=cert, use_widevine=True)
+    assert open(cert).read().split('\n')[1] in own
 finally:
     shutil.rmtree(folder)
 print('BuyDRM request created with the package in ' + os.path.dirname(qencode.__file__))
