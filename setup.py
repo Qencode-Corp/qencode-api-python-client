@@ -32,5 +32,6 @@ setup(
     package_data={'qencode.drm': ['keys/*.pem']},
     install_requires=['requests', 'tuspy<1'],
     # Needed only for BuyDRM: pip install qencode[buydrm]
-    extras_require={'buydrm': ['lxml', 'signxml<3']},
+    # Later versions do not run on Python 2.7, although pip offers them
+    extras_require={'buydrm': ['lxml<5', 'signxml<2.10']},
 )
